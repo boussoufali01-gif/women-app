@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Period and Pregnancy Tracker - Track your menstrual cycle and pregnancy journey">
+    <title>Dr. Mg - Period & Pregnancy Tracker</title>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Language Selection Modal -->
+    <div id="languageModal" class="language-modal">
+        <div class="language-modal-content">
+            <div class="language-header">
+                <i class="fas fa-language"></i>
+                <h2 data-key="selectLanguage">اختر اللغة / Choose Language / Choisir la langue</h2>
+            </div>
+            <div class="language-options">
+                <button class="language-btn" onclick="selectLanguage('ar')">
+                    <span class="flag">🇩🇿</span>
+                    <span class="lang-name">العربية</span>
+                    <span class="lang-name-en">Arabic</span>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('en')">
+                    <span class="flag">🇬🇧</span>
+                    <span class="lang-name">English</span>
+                    <span class="lang-name-en">English</span>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('fr')">
+                    <span class="flag">🇫🇷</span>
+                    <span class="lang-name">Français</span>
+                    <span class="lang-name-en">French</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="mainContent" class="main-content" style="display: none;">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <h1>Dr. Mg</h1>
+                    </div>
+                    <button class="language-switcher" onclick="showLanguageModal()">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">AR</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title" data-key="heroTitle">تتبع دورتك الشهرية وحملك</h2>
+                    <p class="hero-subtitle" data-key="heroSubtitle">تطبيق طبي احترافي لمتابعة صحتك</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Period Tracker Section -->
+        <section class="section period-section">
+            <div class="container">
+                <div class="section-header">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h2 data-key="periodTitle">تتبع الدورة الشهرية</h2>
+                </div>
+                <div class="card">
+                    <div class="form-group">
+                        <label for="lastPeriodDate" data-key="lastPeriodLabel">تاريخ آخر دورة شهرية:</label>
+                        <input type="date" id="lastPeriodDate" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="cycleLength" data-key="cycleLengthLabel">طول الدورة (أيام):</label>
+                        <input type="number" id="cycleLength" class="input-field" value="28" min="21" max="35">
+                    </div>
+                    <button class="btn btn-primary" onclick="calculatePeriod()" data-key="calculateBtn">احسب</button>
+                    
+                    <div id="periodResults" class="results" style="display: none;">
+                        <div class="result-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3 data-key="nextPeriodTitle">الدورة القادمة:</h3>
+                            <p id="nextPeriodDate" class="result-value"></p>
+                        </div>
+                        <div class="result-card">
+                            <i class="fas fa-heart"></i>
+                            <h3 data-key="ovulationTitle">فترة الإباضة:</h3>
+                            <p id="ovulationDate" class="result-value"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pregnancy Countdown Section -->
+        <section class="section pregnancy-section">
+            <div class="container">
+                <div class="section-header">
+                    <i class="fas fa-baby"></i>
+                    <h2 data-key="pregnancyTitle">العد التنازلي للولادة</h2>
+                </div>
+                <div class="card">
+                    <div class="form-group">
+                        <label for="lmpDate" data-key="lmpLabel">تاريخ أول يوم من آخر دورة (LMP):</label>
+                        <input type="date" id="lmpDate" class="input-field">
+                    </div>
+                    <button class="btn btn-primary" onclick="calculatePregnancy()" data-key="calculateBtn">احسب</button>
+                    
+                    <div id="pregnancyResults" class="results" style="display: none;">
+                        <div class="pregnancy-info">
+                            <div class="info-card">
+                                <i class="fas fa-calendar-day"></i>
+                                <h3 data-key="dueDateTitle">تاريخ الولادة المتوقع:</h3>
+                                <p id="dueDate" class="result-value"></p>
+                            </div>
+                            
+                            <div class="countdown-container">
+                                <div class="countdown-item">
+                                    <div class="countdown-number" id="daysLeft">0</div>
+                                    <div class="countdown-label" data-key="daysLabel">أيام</div>
+                                </div>
+                                <div class="countdown-separator">:</div>
+                                <div class="countdown-item">
+                                    <div class="countdown-number" id="weeksLeft">0</div>
+                                    <div class="countdown-label" data-key="weeksLabel">أسابيع</div>
+                                </div>
+                            </div>
+
+                            <div class="progress-section">
+                                <div class="progress-header">
+                                    <span data-key="progressLabel">مرحلة الحمل</span>
+                                    <span id="progressPercent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="progressFill" class="progress-fill"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span data-key="currentWeekLabel">الأسبوع الحالي:</span>
+                                    <span id="currentWeek" class="highlight">0</span>
+                                    <span data-key="of40Weeks">من 40</span>
+                                </div>
+                            </div>
+
+                            <div class="trimester-info">
+                                <h4 data-key="trimesterTitle">مرحلة الحمل الحالية:</h4>
+                                <div id="trimesterName" class="trimester-badge"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3 data-key="aboutTitle">حول التطبيق</h3>
+                        <p data-key="aboutText">تطبيق طبي احترافي لمتابعة الدورة الشهرية والحمل</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3 data-key="contactTitle">تواصل معنا</h3>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/profile.php?id=61575354886681" target="_blank" class="social-btn facebook-btn">
+                                <i class="fab fa-facebook-f"></i>
+                                <span data-key="followUs">تابعنا</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Dr. Mg. <span data-key="rightsReserved">جميع الحقوق محفوظة</span></p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating Facebook Button -->
+        <a href="https://www.facebook.com/profile.php?id=61575354886681" target="_blank" class="floating-fb-btn" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
